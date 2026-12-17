@@ -14,18 +14,18 @@ Then visit http://localhost:8000.
 
 ## Hosting (GitHub Pages) and the GoDaddy domain
 
-The site is served free by GitHub Pages from this repository (`skynextai.github.io`). The `CNAME` file sets the custom domain to `tejoraai.thequickhire.in`.
+The site is served free by GitHub Pages from https://github.com/tejoraai/tejoraai-website (`tejoraai.github.io`). The `CNAME` file sets the custom domain to `tejoraai.thequickhire.in`.
 
-1. Push to `main`. In GitHub, open the repository's **Settings** > **Pages** and check that **Custom domain** shows `tejoraai.thequickhire.in`. Enter it and save if it does not.
+1. Push to `main`. In GitHub, open https://github.com/tejoraai/tejoraai-website/settings/pages and check that **Custom domain** shows `tejoraai.thequickhire.in`. Enter it and save if it does not.
 2. In GoDaddy, open **thequickhire.in** > **DNS** > **Add new record**:
 
 	| Type | Name | Value | TTL |
 	| --- | --- | --- | --- |
-	| `CNAME` | `tejoraai` | `skynextai.github.io` | 1 hour |
+	| `CNAME` | `tejoraai` | `tejoraai.github.io` | 1 hour |
 
 	Do not change the `@` or `www` records for `thequickhire.in`, which serve QuickHire AI.
 3. Once DNS has propagated (usually minutes, up to 48 hours), tick **Enforce HTTPS** under **Settings** > **Pages**.
-4. A GitHub Pages site has one custom domain, so `skynextai.thequickhire.in` stops serving this site. You can delete its `skynextai` CNAME in GoDaddy when you no longer need it.
+4. The old repository `skynextai/skynextai-website` no longer serves the site; its `CNAME` file was removed to release the domain.
 
 The `thequickhire.in` domain renewal is still paid to GoDaddy.
 
