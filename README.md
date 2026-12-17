@@ -1,4 +1,4 @@
-# SKYNEXT AI website
+# TEJORA AI TECHNOLOGIES website
 
 A responsive, dependency-free static company website. It can be hosted without a paid server or build process.
 
@@ -12,34 +12,28 @@ python -m http.server 8000
 
 Then visit http://localhost:8000.
 
-## Free hosting with Cloudflare Pages
+## Hosting (GitHub Pages) and the GoDaddy domain
 
-Cloudflare Pages offers a free plan suitable for a static site like this one. It does not need Vercel, Render, a server process, or a build command.
+The site is served free by GitHub Pages from this repository (`skynextai.github.io`). The `CNAME` file sets the custom domain to `tejora.thequickhire.in`.
 
-1. Put these files in a GitHub repository.
-2. In Cloudflare, open **Workers & Pages** and create a Pages project connected to that repository.
-3. Choose **None** as the framework preset. Leave the build command blank and set the build output directory to `.`.
-4. Deploy. Cloudflare gives the site a `*.pages.dev` address; note the project name in that address.
-5. In the Pages project, open **Custom domains** > **Set up a domain** and enter `www.skynextai.thequickhire.in`. If you also want the shorter `skynextai.thequickhire.in` address to work, add that as a second custom domain too.
-6. In GoDaddy, open **thequickhire.in** > **Manage DNS** and add a CNAME record for each hostname you want:
+1. Push to `main`. In GitHub, open the repository's **Settings** > **Pages** and check that **Custom domain** shows `tejora.thequickhire.in`. Enter it and save if it does not.
+2. In GoDaddy, open **thequickhire.in** > **DNS** > **Add new record**:
 
-	| Type | Name | Value |
-	| --- | --- | --- |
-	| `CNAME` | `www.skynextai` | `<your-project>.pages.dev` |
-	| `CNAME` | `skynextai` | `<your-project>.pages.dev` |
+	| Type | Name | Value | TTL |
+	| --- | --- | --- | --- |
+	| `CNAME` | `tejora` | `skynextai.github.io` | 1 hour |
 
-	Replace `<your-project>` with the Pages project's actual `*.pages.dev` hostname. Add only the row for each hostname you added in Pages **Custom domains**. Do not edit or delete the existing `www` CNAME for `thequickhire.in`; `www.skynextai` is a separate DNS name.
+	Do not change the `@` or `www` records for `thequickhire.in`, which serve QuickHire AI.
+3. Once DNS has propagated (usually minutes, up to 48 hours), tick **Enforce HTTPS** under **Settings** > **Pages**.
+4. A GitHub Pages site has one custom domain, so `skynextai.thequickhire.in` stops serving this site. You can delete its `skynextai` CNAME in GoDaddy when you no longer need it.
 
-7. Save the DNS records, then wait for Cloudflare to activate the custom domain and issue its TLS certificate. DNS for these subdomains can stay at GoDaddy; you do not need to change the domain's nameservers.
-
-Cloudflare's free plan currently has usage limits and providers can change plans. This site itself has no paid dependencies or backend. The `thequickhire.in` domain renewal remains payable to GoDaddy when it comes due; free hosting does not make domain registration free.
+The `thequickhire.in` domain renewal is still paid to GoDaddy.
 
 ## Before publishing
 
-- The contact and footer links use `https://skynextai.thequickhire.in`.
+- The contact and footer links use `https://tejora.thequickhire.in`.
 - `robots.txt` and `sitemap.xml` point search crawlers to the canonical homepage. This is currently a single-page site, so section links such as `#contact` are not separate pages in Google's index.
-- After publishing, verify the domain in Google Search Console, submit `https://skynextai.thequickhire.in/sitemap.xml`, and use URL Inspection to request a crawl. Crawling and inclusion in search results are controlled by Google and are not immediate or guaranteed.
+- After publishing, verify the domain in Google Search Console, submit `https://tejora.thequickhire.in/sitemap.xml`, and use URL Inspection to request a crawl. Crawling and inclusion in search results are controlled by Google and are not immediate or guaranteed.
 - Replace the external circuit-board photo URL in `index.html` with a company-owned image if you have one. The current photo is served by Unsplash and needs an internet connection.
-- Add a real project email or inquiry form destination once you choose where project requests should go.# skynextai
-# skynextai-website
-# skynextai-website
+- Add a real project email or inquiry form destination once you choose where project requests should go.
+- Add the registered office address and GSTIN/Udyam numbers in the commented `company-details` block in the footer of `index.html`.

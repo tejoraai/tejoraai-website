@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://skynextai.thequickhire.in/sitemap.xml
+Sitemap: https://tejora.thequickhire.in/sitemap.xml
