@@ -36,4 +36,4 @@ The `thequickhire.in` domain renewal is still paid to GoDaddy.
 - After publishing, verify the domain in Google Search Console, submit `https://tejoraai.thequickhire.in/sitemap.xml`, and use URL Inspection to request a crawl. Crawling and inclusion in search results are controlled by Google and are not immediate or guaranteed.
 - Replace the external circuit-board photo URL in `index.html` with a company-owned image if you have one. The current photo is served by Unsplash and needs an internet connection.
 - Add a real project email or inquiry form destination once you choose where project requests should go.
-- Add the registered office address and GSTIN/Udyam numbers in the commented `company-details` block in the footer of `index.html`.
+- Address, phone and Udyam number are intentionally not shown; they are not required for Google indexing or for this services site.
