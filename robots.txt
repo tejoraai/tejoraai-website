@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tejora.thequickhire.in/sitemap.xml
+Sitemap: https://tejoraai.thequickhire.in/sitemap.xml
