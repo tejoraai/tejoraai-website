@@ -2,7 +2,7 @@
 
 Run from the repository root:  python tools/build_pages.py
 
-Writes services/, work/ and about/ pages plus sitemap.xml. Every page shares
+Writes services/, work/, about/, pricing/, contact/, terms/ and refunds/ pages plus sitemap.xml. Every page shares
 the same head, header and footer, so edit the content below and run again.
 The home page (index.html) is edited by hand.
 """
@@ -77,7 +77,7 @@ SERVICES = [
             "Ongoing updates and maintenance",
         ],
         "stack": ["React", "TypeScript", "Capacitor", "Android", "PWA", "Firebase", "Python", "FastAPI", "Cashfree"],
-        "proof": ["just1shop", "khatamind"],
+        "proof": ["just1shop", "khatakaro"],
         "faqs": [
             ("Do you build Android or iOS apps?", "We focus on Android and the web, which covers most users in India. Because we build with cross-platform tools, an iOS version can be added from the same codebase when you need it."),
             ("Can my app accept online payments?", "Yes. We integrate payment gateways for UPI, cards and net banking, including order and refund flows."),
@@ -96,7 +96,7 @@ SERVICES = [
         "service_type": "Artificial intelligence development",
         "intro": [
             "Useful AI starts with a specific job, not a chatbot for its own sake. We find the repetitive, high-volume task in your business, such as reading bills, screening resumes or answering the same questions, and build an AI system that handles it reliably, with people kept in control.",
-            "Our own products use AI in production: QuickHire AI scores and shortlists candidates, and KhataMind reads bills from photos so shop owners do not type entries by hand.",
+            "Our own products use AI in production: QuickHire AI scores and shortlists candidates, and KhataKaro reads bills from photos so shop owners do not type entries by hand.",
         ],
         "includes": [
             "AI agents that plan and complete multi-step tasks",
@@ -109,7 +109,7 @@ SERVICES = [
             "Integration with your CRM, sheets, email and databases",
         ],
         "stack": ["Python", "FastAPI", "Google Gemini", "OpenAI", "LLM APIs", "AI vision", "Telegram Bot API", "n8n", "Google Cloud Run"],
-        "proof": ["quickhire", "khatamind"],
+        "proof": ["quickhire", "khatakaro"],
         "faqs": [
             ("What kind of AI can you build for my business?", "Anything where a well-defined task repeats often: reading and extracting data from documents, screening or ranking applications, answering customer questions, drafting replies, and agents that move information between your tools."),
             ("Which AI models do you use?", "We choose the model per task based on quality, speed and cost, and use providers such as Google Gemini and OpenAI through their APIs. Your product is not locked to one provider."),
@@ -141,7 +141,7 @@ SERVICES = [
             "Monitoring, logs and error alerts",
         ],
         "stack": ["n8n", "Python", "Railway", "Google Cloud", "Google Sheets", "Gmail", "Telegram Bot API", "Webhooks", "REST APIs"],
-        "proof": ["automation", "khatamind"],
+        "proof": ["automation", "khatakaro"],
         "faqs": [
             ("What is n8n?", "n8n is a workflow automation platform that connects apps and services through visual workflows. It can be self-hosted, which keeps running costs low and your data under your control."),
             ("Which tasks can be automated?", "Any repeatable task with clear rules: moving data between apps, sending notifications, creating reports, following up on leads, and processing orders or forms."),
@@ -173,7 +173,7 @@ SERVICES = [
             "MVP development, then iteration after launch",
         ],
         "stack": ["React", "Next.js", "TypeScript", "Python", "FastAPI", "Django", "Firebase", "Google Cloud Run", "Vercel", "GitHub Actions"],
-        "proof": ["quickhire", "khatamind", "just1shop"],
+        "proof": ["quickhire", "khatakaro", "just1shop"],
         "faqs": [
             ("What is an MVP and do I need one?", "An MVP (minimum viable product) is the smallest version of your product that real users can use. Starting with one lets you launch sooner, learn from users and spend on the features that matter."),
             ("Can you build a SaaS with subscriptions and payments?", "Yes. We build plans, subscriptions, payment gateway integration and billing flows, the same way we run billing in our own products."),
@@ -204,10 +204,10 @@ CASES = {
         "built": "A SaaS platform that scores resumes against a job from 0 to 100, exports shortlists to Excel and offers AI and X-Ray candidate search, with pay-per-use and subscription plans and regional pricing.",
         "stack": "React, Vite with server-side pre-rendering for SEO, Python API, LLM-based screening, Cashfree payments, Vercel and Render hosting",
     },
-    "khatamind": {
-        "name": "KhataMind",
+    "khatakaro": {
+        "name": "KhataKaro",
         "meta": "AI BOOKKEEPING · KIRANA SHOPS",
-        "url": "https://khatamind.just1shop.com",
+        "url": "https://www.khatakaro.com",
         "summary": "A zero-entry digital khata (ledger), GST billing and stock app for small shops, usable on phone, computer or Telegram.",
         "challenge": "Small shop owners keep credit (udhaar), sales and stock in paper books, and typing every entry into an app takes too long.",
         "built": "A bookkeeping app with digital udhaar khata, GST billing and stock tracking, AI reading of bills from photos, Google and phone OTP login, a Telegram bot, and an Android app, with a Hindi and Hinglish interface.",
@@ -348,7 +348,10 @@ def footer():
 {service_links}
           <a href="/work/">Work</a>
           <a href="/about/">About</a>
-          <a href="/#contact">Contact</a>
+          <a href="/pricing/">Pricing</a>
+          <a href="/contact/">Contact</a>
+          <a href="/terms/">Terms &amp; Conditions</a>
+          <a href="/refunds/">Refunds &amp; Cancellations</a>
           <a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
@@ -557,7 +560,7 @@ def build_work():
         </section>
 {cta('Want something like this for your business?')}"""
     return page("work/", "Our Work: Case Studies in Apps, AI & SaaS | TejoraAI",
-                "Case studies from TejoraAI: Just1Shop quick commerce, QuickHire AI recruitment, KhataMind AI bookkeeping and n8n workflow automation.",
+                "Case studies from TejoraAI: Just1Shop quick commerce, QuickHire AI recruitment, KhataKaro AI bookkeeping and n8n workflow automation.",
                 body, [("Home", ""), ("Work", "work/")])
 
 
@@ -568,7 +571,7 @@ def build_about():
           <div class="section-wrap prose">
             {kicker('01', 'WHO WE ARE')}
             <h2>We build software we would use ourselves</h2>
-            <p>TejoraAI runs its own products in production: Just1Shop for quick-commerce grocery delivery, QuickHire AI for recruitment and KhataMind for small-shop bookkeeping. Building and operating them teaches us what clients need after launch: payments that work, pages that load fast on mobile, and systems that are easy to change.</p>
+            <p>TejoraAI runs its own products in production: Just1Shop for quick-commerce grocery delivery, QuickHire AI for recruitment and KhataKaro for small-shop bookkeeping. Building and operating them teaches us what clients need after launch: payments that work, pages that load fast on mobile, and systems that are easy to change.</p>
             <p>We bring the same approach to client projects. One focused team handles design, development, AI, hosting and launch, so you always know who is responsible.</p>
             <h3>What we believe</h3>
             <ul class="check-list">
@@ -593,6 +596,95 @@ def build_about():
                 body, [("Home", ""), ("About", "about/")], [about])
 
 
+def policy(path, name, h1, lead, body, description):
+    """A plain text page: pricing, contact, terms, refunds."""
+    html = f"""{hero_end(h1, lead, ("Contact us", "/contact/"))}
+        <section class="page-section">
+          <div class="section-wrap prose">
+{body}
+          </div>
+        </section>
+{cta("Have a question?", "Email or WhatsApp us and we will help.")}"""
+    return page(path, f"{name} | TejoraAI", description, html, [("Home", ""), (name, path)])
+
+
+# KhataKaro's live plan prices. Keep in step with https://www.khatakaro.com (plan_service.py in that project).
+KHATAKARO_PRICES = [
+    ("Dukaan", "₹599 per year, or ₹99 for 28 days"),
+    ("Dukaan Pro", "₹999 per year (launch offer, regular price ₹1,499), or ₹199 for 28 days"),
+    ("Business", "₹2,999 per year, or ₹299 for 28 days"),
+]
+
+
+def build_pricing():
+    plans = "\n".join(f"              <li><strong>{esc(n)}:</strong> {esc(v)}</li>" for n, v in KHATAKARO_PRICES)
+    services = "\n".join(f'              <li><a href="/services/{x["slug"]}/">{esc(x["nav"])}</a></li>' for x in SERVICES)
+    return policy("pricing/", "Pricing", "Pricing <span>in Indian rupees.</span>",
+        "What our products cost, and how we price projects.",
+        f"""            {kicker("01", "PRODUCTS")}
+            <h2>KhataKaro plans</h2>
+            <p>KhataKaro is our khata, billing and stock app for small shops. New shops start with a 30-day free trial. Plans are prepaid and do not renew automatically.</p>
+            <ul class="check-list">
+{plans}
+            </ul>
+            <p>See <a href="https://www.khatakaro.com" target="_blank" rel="noopener">khatakaro.com</a> for what each plan includes. <a href="https://www.thequickhire.in" target="_blank" rel="noopener">QuickHire AI</a> and <a href="https://www.just1shop.com" target="_blank" rel="noopener">Just1Shop</a> show their current prices on their own websites.</p>
+            <h2>Project work</h2>
+            <p>Every project is different, so we first agree on what you need and then send a written quote in Indian rupees (₹). Work starts only after you accept the quote. We quote for:</p>
+            <ul class="check-list">
+{services}
+            </ul>""",
+        "Prices in Indian rupees for KhataKaro plans, and how TejoraAI (TEJORA AI TECHNOLOGIES) quotes website, app, AI and automation projects.")
+
+
+def build_contact():
+    return policy("contact/", "Contact Us", "Contact <span>TejoraAI.</span>",
+        "Questions about a project, a payment or one of our products? Write to us.",
+        f"""            <h2>{LEGAL}</h2>
+            <p><strong>Email:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+            <p><strong>WhatsApp:</strong> <a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">+91 89877 67301</a></p>
+            <h3>About a payment</h3>
+            <p>Tell us the product name (KhataKaro, QuickHire AI or Just1Shop), the order id and the date of payment. Never send us your card number, UPI PIN, password or OTP.</p>""",
+        "Contact TEJORA AI TECHNOLOGIES (TejoraAI) by email or WhatsApp about projects, payments and our products.")
+
+
+def build_terms():
+    return policy("terms/", "Terms & Conditions", "Terms <span>&amp; Conditions.</span>",
+        f"These terms apply to this website and to project work done by {LEGAL}.",
+        f"""            <h2>1. Who we are</h2>
+            <p>{LEGAL} (“TejoraAI”, “we”) is an Indian software company. We build websites, apps, AI systems and automations for clients, and we run our own products: KhataKaro, QuickHire AI and Just1Shop.</p>
+            <h2>2. Our products</h2>
+            <p>Each product has its own website and terms, for example the <a href="https://www.khatakaro.com/terms" target="_blank" rel="noopener">KhataKaro terms</a>. When you use a product, that product's terms apply.</p>
+            <h2>3. Quotes and project work</h2>
+            <p>We send a written quote with the scope, price in Indian rupees and expected timeline. Work starts after you accept it. Changes to the scope may change the price or the timeline, and we agree on them in writing first.</p>
+            <h2>4. Payments</h2>
+            <p>Online payments are handled by payment providers such as Cashfree Payments. Card, UPI and bank details are entered on the provider's secure page; we do not see or store them. See <a href="/refunds/">Refunds &amp; Cancellations</a>.</p>
+            <h2>5. Your content and code</h2>
+            <p>You keep the rights to the material you give us. Once a project is fully paid, you receive its full source code. Open-source and third-party parts stay under their own licences.</p>
+            <h2>6. Fair use</h2>
+            <p>Please give us correct information, and do not ask us to build anything illegal or misuse this website.</p>
+            <h2>7. Law</h2>
+            <p>These terms follow the laws of India.</p>
+            <h2>8. Contact</h2>
+            <p>Questions? See <a href="/contact/">Contact Us</a>.</p>""",
+        "Terms and conditions for the TejoraAI website and for project work by TEJORA AI TECHNOLOGIES.")
+
+
+def build_refunds():
+    return policy("refunds/", "Refunds & Cancellations", "Refunds <span>&amp; Cancellations.</span>",
+        "How cancellations and refunds work for our projects and products.",
+        f"""            <h2>1. Project work</h2>
+            <p>You can cancel a project at any time by writing to us. If work has not started, your advance is refunded in full. If work has started, we charge only for the work done until then, share that work with you, and refund the rest.</p>
+            <h2>2. Product plans</h2>
+            <p>KhataKaro plans are prepaid, do not renew automatically, and are not refunded once active, except where the law requires it. There is a free trial, so you can check the app before you pay. QuickHire AI and Just1Shop follow the policies on their own websites.</p>
+            <h2>3. Wrong or double payments</h2>
+            <p>If you were charged by mistake or charged twice, write to us with the order id and date. We refund the extra amount in full.</p>
+            <h2>4. How refunds are paid</h2>
+            <p>Refunds go back to the same payment method. After we approve a refund it usually takes 5 to 7 working days to reach you, depending on your bank.</p>
+            <h2>5. Contact</h2>
+            <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> or see <a href="/contact/">Contact Us</a>.</p>""",
+        "Refund and cancellation policy of TEJORA AI TECHNOLOGIES (TejoraAI) for project work and product plans.")
+
+
 def build_sitemap(urls):
     entries = "\n".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>" for u in urls)
     (ROOT / "sitemap.xml").write_text(
@@ -603,6 +695,6 @@ def build_sitemap(urls):
 if __name__ == "__main__":
     urls = [f"{SITE}/", build_services_hub()]
     urls += [build_service(s) for s in SERVICES]
-    urls += [build_work(), build_about()]
+    urls += [build_work(), build_about(), build_pricing(), build_contact(), build_terms(), build_refunds()]
     build_sitemap(urls)
     print("\n".join(urls))
