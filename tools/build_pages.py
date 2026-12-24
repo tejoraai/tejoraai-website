@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tejoraai.com"
 BRAND = "TejoraAI"
+SITE_NAME = "Tejora AI Technologies"  # name Google shows above results
 LEGAL = "TEJORA AI TECHNOLOGIES"
 EMAIL = "support@tejoraai.com"
 WHATSAPP = "https://wa.me/918987767301?text=Hello%20TEJORA%20AI%20TECHNOLOGIES,%20I%20would%20like%20to%20discuss%20a%20project."
@@ -25,7 +26,7 @@ SERVICES = [
     {
         "slug": "website-development",
         "nav": "Website development",
-        "title": "Website Development Company in India | TejoraAI",
+        "title": "Website Development Company in India | Tejora AI Technologies",
         "description": "TejoraAI builds fast, SEO-ready business websites and landing pages in India: design, development, hosting setup, Google Search Console and launch.",
         "h1": 'Website development company for <span>businesses that want leads.</span>',
         "lead": "We design and build fast, search-ready business websites and landing pages: from the first sitemap to a live site on your own domain, indexed in Google.",
@@ -57,7 +58,7 @@ SERVICES = [
     {
         "slug": "mobile-app-development",
         "nav": "Mobile app development",
-        "title": "Mobile App Development Company in India | TejoraAI",
+        "title": "Mobile App Development Company in India | Tejora AI Technologies",
         "description": "Android and cross-platform mobile app development by TejoraAI: shopping apps, business apps and SaaS companions with payments, logins and Play Store release.",
         "h1": 'Mobile app development for <span>Android and the web.</span>',
         "lead": "We build mobile apps that customers actually use: shopping and ordering apps, business tools and companion apps for SaaS products, released on the Google Play Store.",
@@ -89,7 +90,7 @@ SERVICES = [
     {
         "slug": "ai-development",
         "nav": "AI development & AI agents",
-        "title": "AI Development Company: AI Agents & LLM Apps | TejoraAI",
+        "title": "AI Development Company: AI Agents & LLM Apps | Tejora AI Technologies",
         "description": "TejoraAI builds practical AI: AI agents, LLM-powered apps, document and bill scanning, AI chatbots and Telegram bots that do real work for your business.",
         "h1": 'AI development and AI agents <span>that do real work.</span>',
         "lead": "We build practical AI features and AI agents: tools that read documents, screen information, answer questions and take actions inside your existing workflow.",
@@ -121,7 +122,7 @@ SERVICES = [
     {
         "slug": "workflow-automation",
         "nav": "Workflow automation (n8n)",
-        "title": "Workflow Automation & n8n Automation Services | TejoraAI",
+        "title": "Workflow Automation & n8n Automation Services | Tejora AI Technologies",
         "description": "Business workflow automation with n8n and Python by TejoraAI: connect your apps, sheets, email, WhatsApp and Telegram, and remove repetitive manual work.",
         "h1": 'Workflow automation with n8n <span>and custom code.</span>',
         "lead": "We connect the tools you already use and automate the repetitive steps between them, so data moves on its own and your team gets alerts instead of chores.",
@@ -153,7 +154,7 @@ SERVICES = [
     {
         "slug": "custom-software-saas-development",
         "nav": "Custom software & SaaS",
-        "title": "Custom Software & SaaS Development Company | TejoraAI",
+        "title": "Custom Software & SaaS Development Company | Tejora AI Technologies",
         "description": "TejoraAI builds custom software and SaaS products: web apps, dashboards, ERP and billing tools, subscriptions and payments, from MVP to production.",
         "h1": 'Custom software and SaaS development <span>from MVP to scale.</span>',
         "lead": "We build web applications, internal tools and SaaS products, with logins, roles, dashboards, subscriptions and payments, and run them in production.",
@@ -237,6 +238,41 @@ def esc(text):
     return (text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
 
+
+def organization():
+    """Company details Google uses for the brand panel; same as index.html."""
+    return {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        "name": LEGAL,
+        "legalName": LEGAL,
+        "alternateName": [SITE_NAME, BRAND, "Tejora AI"],
+        "url": f"{SITE}/",
+        "logo": f"{SITE}/favicon.png",
+        "image": f"{SITE}/og-image.png",
+        "email": EMAIL,
+        "telephone": PHONE,
+        "identifier": {"@type": "PropertyValue", "propertyID": "Udyam Registration Number", "value": UDYAM},
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Main Road, Bhurkunda Bazar",
+            "addressLocality": "Bhurkunda, Patratu",
+            "addressRegion": "Jharkhand",
+            "postalCode": "829106",
+            "addressCountry": "IN",
+        },
+        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": EMAIL,
+                         "telephone": PHONE, "areaServed": "IN", "availableLanguage": ["en", "hi"]},
+        "brand": [
+            {"@type": "Brand", "name": "KhataKaro", "url": "https://www.khatakaro.com/"},
+            {"@type": "Brand", "name": "QuickHire AI", "url": "https://www.thequickhire.in/"},
+            {"@type": "Brand", "name": "Just1Shop", "url": "https://www.just1shop.com/"},
+        ],
+        "sameAs": [LINKEDIN],
+        "areaServed": "IN",
+    }
+
+
 def page(path, title, description, body, crumbs, extra_schema=()):
     """Render a full HTML page. path like 'services/website-development/'."""
     url = f"{SITE}/{path}"
@@ -258,7 +294,7 @@ def page(path, title, description, body, crumbs, extra_schema=()):
         "about": {"@id": ORG_ID},
         "breadcrumb": breadcrumb,
     }
-    schema = {"@context": "https://schema.org", "@graph": [webpage, *extra_schema]}
+    schema = {"@context": "https://schema.org", "@graph": [webpage, organization(), *extra_schema]}
     crumb_html = "".join(
         f'<li><a href="/{href}">{esc(name)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{esc(name)}</li>'
         for i, (name, href) in enumerate(crumbs)
@@ -276,7 +312,7 @@ def page(path, title, description, body, crumbs, extra_schema=()):
     <link rel="canonical" href="{url}" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="{BRAND}" />
+    <meta property="og:site_name" content="{SITE_NAME}" />
     <meta property="og:title" content="{esc(title)}" />
     <meta property="og:description" content="{esc(description)}" />
     <meta property="og:url" content="{url}" />
@@ -527,7 +563,7 @@ def build_services_hub():
             for s in SERVICES
         ],
     }
-    return page("services/", "Development Services: Websites, Apps & AI | TejoraAI",
+    return page("services/", "Development Services: Websites, Apps & AI | Tejora AI Technologies",
                 "Website development, mobile apps, AI development, n8n workflow automation and custom SaaS software by TejoraAI (TEJORA AI TECHNOLOGIES), India.",
                 body, [("Home", ""), ("Services", "services/")], [catalog])
 
@@ -562,7 +598,7 @@ def build_work():
           </div>
         </section>
 {cta('Want something like this for your business?')}"""
-    return page("work/", "Our Work: Case Studies in Apps, AI & SaaS | TejoraAI",
+    return page("work/", "Our Work: Case Studies in Apps, AI & SaaS | Tejora AI Technologies",
                 "Case studies from TejoraAI: Just1Shop quick commerce, QuickHire AI recruitment, KhataKaro AI bookkeeping and n8n workflow automation.",
                 body, [("Home", ""), ("Work", "work/")])
 
@@ -594,7 +630,7 @@ def build_about():
         </section>
 {cta()}"""
     about = {"@type": "AboutPage", "@id": f"{SITE}/about/#about", "url": f"{SITE}/about/", "about": {"@id": ORG_ID}}
-    return page("about/", "About TejoraAI | TEJORA AI TECHNOLOGIES, India",
+    return page("about/", "About TEJORA AI TECHNOLOGIES (TejoraAI), India",
                 "About TejoraAI (TEJORA AI TECHNOLOGIES): an Indian software company building websites, apps, AI and automation for its own products and for clients.",
                 body, [("Home", ""), ("About", "about/")], [about])
 
@@ -719,7 +755,7 @@ def build_products():
                            "priceCurrency": "INR", "description": note, "url": p["url"]})
     catalog = {"@type": "OfferCatalog", "@id": f"{SITE}/products/#catalog", "name": f"{BRAND} products and pricing",
                "itemListElement": offers}
-    return page("products/", "Products & Pricing in INR | KhataKaro, QuickHire AI | TejoraAI",
+    return page("products/", "Products & Pricing in INR | KhataKaro, QuickHire AI | Tejora AI Technologies",
                 "Products and prices from TEJORA AI TECHNOLOGIES: KhataKaro khata and billing app from ₹99, QuickHire AI resume screening from ₹49. Prices in INR.",
                 body, [("Home", ""), ("Products", "products/")], [catalog])
 
