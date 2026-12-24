@@ -59,3 +59,11 @@
         window.location.href = `mailto:support@tejoraai.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
     }
+    // Count contact clicks (email, phone, WhatsApp) as leads in Google Analytics.
+    document.addEventListener("click", (event) => {
+    const link = event.target.closest && event.target.closest("a[href]");
+    if (!link || typeof window.gtag !== "function") return;
+    const href = link.getAttribute("href") || "";
+    const method = href.startsWith("mailto:") ? "email" : href.startsWith("tel:") ? "phone" : href.includes("wa.me/") ? "whatsapp" : "";
+    if (method) window.gtag("event", "generate_lead", { method });
+    });

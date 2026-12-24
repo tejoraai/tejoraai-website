@@ -327,6 +327,13 @@ def page(path, title, description, body, crumbs, extra_schema=()):
     <script type="application/ld+json">
 {json.dumps(schema, indent=2, ensure_ascii=False)}
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-V51G4NZXFJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){{dataLayer.push(arguments);}}
+      gtag("js", new Date());
+      gtag("config", "G-V51G4NZXFJ", {{ anonymize_ip: true }});
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -815,7 +822,7 @@ def build_refund():
 
 def build_privacy():
     sections = [
-        ("This website", "<p>tejoraai.com does not use cookies, analytics or advertising trackers. The contact form does not send anything to our servers: it opens a pre-filled email in your own email app, which you choose to send. The page loads fonts from Google Fonts and some images from Unsplash, which receive your browser's IP address when they send those files.</p>"),
+        ("This website", "<p>tejoraai.com uses Google Analytics to count visits and see which pages and links people use (for example clicks on email, phone or WhatsApp). Google Analytics sets cookies and receives your IP address, browser and device details. We use these reports only to improve this website, not for advertising, and we do not use advertising trackers. You can block it in your browser’s cookie settings or with Google’s opt-out add-on (tools.google.com/dlpage/gaoptout). The contact form does not send anything to our servers: it opens a pre-filled email in your own email app, which you choose to send. The page loads fonts from Google Fonts and some images from Unsplash, which receive your browser's IP address when they send those files.</p>"),
         ("Emails and calls", "<p>When you email, call or message us, we keep your name, contact details and what you wrote, only to reply and to provide the service you asked for. We do not sell or share it for marketing.</p>"),
         ("Payments", "<p>Payments are handled by Cashfree Payments. We never see or store your card number, UPI PIN or bank password.</p>"),
         ("Our products", '<p>Each product has its own privacy policy for the data you keep in it, for example the <a href="https://www.khatakaro.com/privacy" target="_blank" rel="noopener">KhataKaro privacy policy</a>.</p>'),
@@ -823,7 +830,7 @@ def build_privacy():
         ("Contact", company_block()),
     ]
     return legal_page("privacy/", "Privacy Policy | TEJORA AI TECHNOLOGIES",
-                      "Privacy policy of TEJORA AI TECHNOLOGIES (TejoraAI): no tracking on this website, what we keep when you contact us, and payments through Cashfree.",
+                      "Privacy policy of TEJORA AI TECHNOLOGIES (TejoraAI): Google Analytics on this website, what we keep when you contact us, and payments through Cashfree.",
                       'Privacy <span>policy.</span>',
                       f"What {LEGAL} does with your information. Last updated: {POLICY_DATE}.",
                       sections, "Privacy Policy")
