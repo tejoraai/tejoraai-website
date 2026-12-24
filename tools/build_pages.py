@@ -96,7 +96,7 @@ SERVICES = [
         "service_type": "Artificial intelligence development",
         "intro": [
             "Useful AI starts with a specific job, not a chatbot for its own sake. We find the repetitive, high-volume task in your business, such as reading bills, screening resumes or answering the same questions, and build an AI system that handles it reliably, with people kept in control.",
-            "Our own products use AI in production: QuickHire AI scores and shortlists candidates, and KhataMind reads bills from photos so shop owners do not type entries by hand.",
+            "Our own products use AI in production: QuickHire AI scores and shortlists candidates, and KhataKaro reads bills from photos so shop owners do not type entries by hand.",
         ],
         "includes": [
             "AI agents that plan and complete multi-step tasks",
@@ -205,9 +205,9 @@ CASES = {
         "stack": "React, Vite with server-side pre-rendering for SEO, Python API, LLM-based screening, Cashfree payments, Vercel and Render hosting",
     },
     "khatamind": {
-        "name": "KhataMind",
+        "name": "KhataKaro",
         "meta": "AI BOOKKEEPING · KIRANA SHOPS",
-        "url": "https://khatamind.just1shop.com",
+        "url": "https://www.khatakaro.com",
         "summary": "A zero-entry digital khata (ledger), GST billing and stock app for small shops, usable on phone, computer or Telegram.",
         "challenge": "Small shop owners keep credit (udhaar), sales and stock in paper books, and typing every entry into an app takes too long.",
         "built": "A bookkeeping app with digital udhaar khata, GST billing and stock tracking, AI reading of bills from photos, Google and phone OTP login, a Telegram bot, and an Android app, with a Hindi and Hinglish interface.",
@@ -328,9 +328,10 @@ def header():
         </button>
         <nav class="main-nav" aria-label="Main navigation">
           <a href="/services/">Services</a>
+          <a href="/products/">Products</a>
           <a href="/work/">Work</a>
           <a href="/about/">About</a>
-          <a href="/#faq">FAQ</a>
+          <a href="/contact/">Contact</a>
         </nav>
         <a class="header-cta" href="/#contact">Start a project <span aria-hidden="true">↗</span></a>
       </header>"""
@@ -348,12 +349,17 @@ def footer():
 {service_links}
           <a href="/work/">Work</a>
           <a href="/about/">About</a>
-          <a href="/#contact">Contact</a>
+          <a href="/products/">Products &amp; pricing</a>
+          <a href="/contact/">Contact</a>
+          <a href="/terms/">Terms</a>
+          <a href="/refund-policy/">Refunds &amp; cancellations</a>
+          <a href="/privacy/">Privacy</a>
           <a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
         <div class="company-details">
           <span class="copyright">© <span id="year"></span> {LEGAL} ({BRAND}). All rights reserved.</span>
+          <span class="copyright">{ADDRESS} · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{PHONE_HREF}">{PHONE}</a></span>
         </div>
       </footer>"""
 
@@ -557,7 +563,7 @@ def build_work():
         </section>
 {cta('Want something like this for your business?')}"""
     return page("work/", "Our Work: Case Studies in Apps, AI & SaaS | TejoraAI",
-                "Case studies from TejoraAI: Just1Shop quick commerce, QuickHire AI recruitment, KhataMind AI bookkeeping and n8n workflow automation.",
+                "Case studies from TejoraAI: Just1Shop quick commerce, QuickHire AI recruitment, KhataKaro AI bookkeeping and n8n workflow automation.",
                 body, [("Home", ""), ("Work", "work/")])
 
 
@@ -568,7 +574,7 @@ def build_about():
           <div class="section-wrap prose">
             {kicker('01', 'WHO WE ARE')}
             <h2>We build software we would use ourselves</h2>
-            <p>TejoraAI runs its own products in production: Just1Shop for quick-commerce grocery delivery, QuickHire AI for recruitment and KhataMind for small-shop bookkeeping. Building and operating them teaches us what clients need after launch: payments that work, pages that load fast on mobile, and systems that are easy to change.</p>
+            <p>TejoraAI runs its own products in production: Just1Shop for quick-commerce grocery delivery, QuickHire AI for recruitment and KhataKaro for small-shop bookkeeping. Building and operating them teaches us what clients need after launch: payments that work, pages that load fast on mobile, and systems that are easy to change.</p>
             <p>We bring the same approach to client projects. One focused team handles design, development, AI, hosting and launch, so you always know who is responsible.</p>
             <h3>What we believe</h3>
             <ul class="check-list">
@@ -593,6 +599,200 @@ def build_about():
                 body, [("Home", ""), ("About", "about/")], [about])
 
 
+
+# ------------------------------------------------- products, contact, policies --
+ADDRESS = "Main Road, Bhurkunda Bazar, Bhurkunda, Patratu, Ramgarh, Jharkhand 829106, India"
+UDYAM = "UDYAM-JH-19-0025441"
+PHONE = "+91 89877 67301"
+PHONE_HREF = "tel:+918987767301"
+POLICY_DATE = "24 December 2026"
+
+# Prices in INR, kept in step with each product's own pricing page.
+PRODUCTS = [
+    {
+        "key": "khatakaro",
+        "name": "KhataKaro",
+        "meta": "BOOKKEEPING · KIRANA & SMALL SHOPS",
+        "url": "https://www.khatakaro.com",
+        "summary": "Digital udhaar khata, GST billing, stock and staff salary app for Indian shops, in Hindi, Hinglish and English. Works offline, on phone and computer.",
+        "plans": [
+            ("Free trial", "₹0", "1 month, every feature, no card needed"),
+            ("Chota Dukaan", "₹99", "per 28 days"),
+            ("Chota Dukaan Pro", "₹199", "per 28 days"),
+            ("Chota Business", "₹299", "per 28 days"),
+            ("Dukaan", "₹599", "per year"),
+            ("Dukaan Pro", "₹999", "per year (launch offer, regular ₹1,499)"),
+            ("Business", "₹2,999", "per year"),
+        ],
+        "policies": ("https://www.khatakaro.com/terms", "https://www.khatakaro.com/refund-policy"),
+    },
+    {
+        "key": "quickhire",
+        "name": "QuickHire AI",
+        "meta": "AI RECRUITMENT · SAAS",
+        "url": "https://www.thequickhire.in",
+        "summary": "AI resume screening that scores up to 20 resumes against a job from 0 to 100, with candidate sourcing and Excel shortlists for recruiters.",
+        "plans": [
+            ("Free", "₹0", "5 free screenings on signup"),
+            ("Pay per use", "₹49", "per screening, credits never expire"),
+            ("Monthly", "₹1,999", "per month"),
+            ("Annual", "₹19,999", "per year"),
+        ],
+        "policies": ("https://www.thequickhire.in/terms", "https://www.thequickhire.in/refund-policy"),
+    },
+]
+
+
+def legal_page(path, title, description, h1, lead, sections, crumb):
+    """A plain policy page: hero, then prose sections of (heading, html)."""
+    blocks = "\n".join(f"            <h2>{esc(h)}</h2>\n            {html}" for h, html in sections)
+    body = f"""            <h1>{h1}</h1>
+            <p class="page-lead">{esc(lead)}</p>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="section-wrap prose legal">
+{blocks}
+          </div>
+        </section>
+{cta('Questions about this page?', f'Write to {EMAIL} or call {PHONE}.')}"""
+    return page(path, title, description, body, [("Home", ""), (crumb, path)])
+
+
+def company_block():
+    return (f"<p><strong>{LEGAL}</strong> (TejoraAI)<br />{esc(ADDRESS)}<br />"
+            f"Udyam Reg. No. {UDYAM}<br />Email: <a href=\"mailto:{EMAIL}\">{EMAIL}</a><br />"
+            f"Phone: <a href=\"{PHONE_HREF}\">{PHONE}</a></p>")
+
+
+def build_products():
+    cards = []
+    for i, p in enumerate(PRODUCTS):
+        rows = "\n".join(
+            f"                  <tr><td>{esc(n)}</td><td class=\"price\">{esc(pr)}</td><td>{esc(note)}</td></tr>"
+            for n, pr, note in p["plans"])
+        terms, refund = p["policies"]
+        cards.append(f"""            <article class="case-study" id="{p['key']}">
+              <div>
+                <span class="case-meta">0{i + 1} · {esc(p['meta'])}</span>
+                <h2>{esc(p['name'])}</h2>
+                <p>{esc(p['summary'])}</p>
+                <a class="case-link" href="{p['url']}" target="_blank" rel="noopener">Visit {esc(p['name'])} ↗</a>
+              </div>
+              <div>
+                <h3>Plans and prices (INR)</h3>
+                <table class="price-table">
+                  <thead><tr><th>Plan</th><th>Price</th><th>Billing</th></tr></thead>
+                  <tbody>
+{rows}
+                  </tbody>
+                </table>
+                <p class="small-note">Bought and used online; nothing is shipped. <a href="{terms}" target="_blank" rel="noopener">Terms</a> · <a href="{refund}" target="_blank" rel="noopener">Refund policy</a></p>
+              </div>
+            </article>""")
+    services = "\n".join(
+        f'              <li><a href="/services/{s["slug"]}/">{esc(s["nav"])}</a></li>' for s in SERVICES)
+    body = f"""{hero_end('Products and pricing: <span>clear prices in Indian rupees.</span>',
+                  f'{LEGAL} builds and runs its own software products. All prices are in INR and paid online in advance. Custom projects are priced by a written quote before any work starts.',
+                  ('Contact us', '/contact/'))}
+        <section class="page-section">
+          <div class="section-wrap">
+            {kicker('01', 'OUR PRODUCTS')}
+{chr(10).join(cards)}
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="section-wrap prose">
+            {kicker('02', 'CUSTOM SERVICES')}
+            <h2>Custom software for your business</h2>
+            <p>We also build websites, mobile apps, AI features, automations and SaaS products for clients. Every project gets a written quote in INR with the scope, timeline and payment schedule, and work starts only after you accept it.</p>
+            <ul class="check-list">
+{services}
+            </ul>
+          </div>
+        </section>
+{cta()}"""
+    offers = []
+    for p in PRODUCTS:
+        for n, pr, note in p["plans"]:
+            offers.append({"@type": "Offer", "name": f"{p['name']} {n}", "price": pr.replace("₹", "").replace(",", ""),
+                           "priceCurrency": "INR", "description": note, "url": p["url"]})
+    catalog = {"@type": "OfferCatalog", "@id": f"{SITE}/products/#catalog", "name": f"{BRAND} products and pricing",
+               "itemListElement": offers}
+    return page("products/", "Products & Pricing in INR | KhataKaro, QuickHire AI | TejoraAI",
+                "Products and prices from TEJORA AI TECHNOLOGIES: KhataKaro khata and billing app from ₹99, QuickHire AI resume screening from ₹49. Prices in INR.",
+                body, [("Home", ""), ("Products", "products/")], [catalog])
+
+
+def build_contact():
+    sections = [
+        ("Email", f'<p><a href="mailto:{EMAIL}">{EMAIL}</a><br />We reply within 7 days.</p>'),
+        ("Phone and WhatsApp", f'<p><a href="{PHONE_HREF}">{PHONE}</a><br /><a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></p>'),
+        ("Address", company_block()),
+        ("Product support", '<p>For help with a product, you can also use its own support page: <a href="https://www.khatakaro.com/contact" target="_blank" rel="noopener">KhataKaro</a> or <a href="https://www.thequickhire.in" target="_blank" rel="noopener">QuickHire AI</a>.</p>'),
+        ("Payments", '<p>For a payment problem, write the date, amount and payment reference. We never ask for your card number, UPI PIN, OTP or password. See the <a href="/refund-policy/">refund and cancellation policy</a>.</p>'),
+    ]
+    contact = {"@type": "ContactPage", "@id": f"{SITE}/contact/#contact", "url": f"{SITE}/contact/", "about": {"@id": ORG_ID}}
+    url = legal_page("contact/", "Contact Us | TEJORA AI TECHNOLOGIES (TejoraAI)",
+                     f"Contact TEJORA AI TECHNOLOGIES: email {EMAIL}, phone {PHONE}, address in Ramgarh, Jharkhand, India.",
+                     'Contact <span>TEJORA AI TECHNOLOGIES.</span>',
+                     "Questions about a project, a product or a payment? Here is how to reach us.",
+                     sections, "Contact")
+    return url
+
+
+def build_terms():
+    sections = [
+        ("Who we are", f"<p>This website (tejoraai.com) is run by {LEGAL} (TejoraAI), a registered MSME in India. By using this website or buying from us you agree to these terms.</p>{company_block()}"),
+        ("Our products and services", '<p>We sell online software subscriptions for our own products, listed with their prices on the <a href="/products/">products and pricing</a> page, and custom software services (websites, apps, AI and automation) priced by a written quote. Each product also has its own terms of use on its website, which apply when you use that product.</p>'),
+        ("Prices and payment", "<p>All prices are in Indian rupees (INR). Subscriptions are paid online in advance through our payment partner Cashfree Payments, using UPI, cards, net banking or wallets. Taxes, where they apply, are shown before you pay. For custom services, the payment schedule is set out in the quote you accept.</p>"),
+        ("Delivery", "<p>Everything we sell is digital. A subscription starts in your account as soon as the payment is confirmed. Custom work is delivered as agreed in the quote, as source code, a live website or app, or access to the system we built. Nothing is shipped by post.</p>"),
+        ("Cancellations and refunds", '<p>See our <a href="/refund-policy/">refund and cancellation policy</a>.</p>'),
+        ("Your responsibilities", "<p>Give correct details when you buy, keep your login safe, and use our products lawfully. Do not try to break, copy or resell our software without written permission.</p>"),
+        ("Ownership", "<p>Our products, brand and website content belong to TEJORA AI TECHNOLOGIES. For custom projects, you own the code and content we build for you once it has been paid for, unless the quote says otherwise.</p>"),
+        ("Liability", "<p>We work hard to keep our products and services running and correct, but they are provided as they are. To the extent the law allows, our total liability for any claim is limited to the amount you paid us for the product or service in question in the 12 months before the claim.</p>"),
+        ("Changes", f"<p>We may update these terms. The date below shows the latest version. Last updated: {POLICY_DATE}.</p>"),
+        ("Law and disputes", "<p>These terms are governed by the laws of India. Courts in Ramgarh, Jharkhand have jurisdiction. Please write to us first; most problems can be solved quickly.</p>"),
+    ]
+    return legal_page("terms/", "Terms & Conditions | TEJORA AI TECHNOLOGIES",
+                      "Terms and conditions for buying products and services from TEJORA AI TECHNOLOGIES (TejoraAI): prices in INR, online payment, digital delivery and disputes.",
+                      'Terms <span>&amp; conditions.</span>',
+                      f"The rules for using this website and buying products or services from {LEGAL}.",
+                      sections, "Terms & Conditions")
+
+
+def build_refund():
+    sections = [
+        ("Subscriptions (KhataKaro, QuickHire AI)", "<ul class=\"plain-list\"><li>Try first: each product has a free trial or free plan, so you can check it suits you before paying.</li><li>Plans are prepaid for their period. You can stop at any time; a paid plan keeps working until its last day.</li><li>Payments for a plan that has started are not refunded, except where the law requires it or as below.</li><li>If you were charged twice, charged the wrong amount, or paid and the plan did not start, write to us and we will refund the extra or failed payment in full.</li></ul>"),
+        ("Custom services", "<ul class=\"plain-list\"><li>You can cancel a project in writing at any time.</li><li>Any advance for work not yet started is refunded. Work already done and delivered up to the cancellation is charged as per the quote.</li><li>The quote you accept may set out milestone payments; those terms apply to that project.</li></ul>"),
+        ("How to ask for a refund", f'<p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="{PHONE_HREF}">{PHONE}</a> with the product, date, amount and payment reference. Never share your card number, UPI PIN, OTP or password.</p>'),
+        ("When you get the money", "<p>An approved refund is made to the original payment method through Cashfree Payments. Banks usually take 5 to 7 working days to show it in your account.</p>"),
+        ("Delivery", "<p>Our products are online services, so nothing is shipped. A subscription starts in your account as soon as the payment is confirmed.</p>"),
+        ("Contact", company_block()),
+    ]
+    return legal_page("refund-policy/", "Refund & Cancellation Policy | TEJORA AI TECHNOLOGIES",
+                      "Refund and cancellation policy of TEJORA AI TECHNOLOGIES (TejoraAI): prepaid subscriptions, double charges refunded in full, custom project cancellations and refund timelines.",
+                      'Refund &amp; <span>cancellation policy.</span>',
+                      f"How cancellations and refunds work for products and services bought from {LEGAL}. Last updated: {POLICY_DATE}.",
+                      sections, "Refund & Cancellation")
+
+
+def build_privacy():
+    sections = [
+        ("This website", "<p>tejoraai.com does not use cookies, analytics or advertising trackers. The contact form does not send anything to our servers: it opens a pre-filled email in your own email app, which you choose to send. The page loads fonts from Google Fonts and some images from Unsplash, which receive your browser's IP address when they send those files.</p>"),
+        ("Emails and calls", "<p>When you email, call or message us, we keep your name, contact details and what you wrote, only to reply and to provide the service you asked for. We do not sell or share it for marketing.</p>"),
+        ("Payments", "<p>Payments are handled by Cashfree Payments. We never see or store your card number, UPI PIN or bank password.</p>"),
+        ("Our products", '<p>Each product has its own privacy policy for the data you keep in it, for example the <a href="https://www.khatakaro.com/privacy" target="_blank" rel="noopener">KhataKaro privacy policy</a>.</p>'),
+        ("Your choices", f'<p>Ask us at any time to see, correct or delete what we hold about you: write to <a href="mailto:{EMAIL}">{EMAIL}</a>. Grievance Officer: Suraj Gupta.</p>'),
+        ("Contact", company_block()),
+    ]
+    return legal_page("privacy/", "Privacy Policy | TEJORA AI TECHNOLOGIES",
+                      "Privacy policy of TEJORA AI TECHNOLOGIES (TejoraAI): no tracking on this website, what we keep when you contact us, and payments through Cashfree.",
+                      'Privacy <span>policy.</span>',
+                      f"What {LEGAL} does with your information. Last updated: {POLICY_DATE}.",
+                      sections, "Privacy Policy")
+
+
 def build_sitemap(urls):
     entries = "\n".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>" for u in urls)
     (ROOT / "sitemap.xml").write_text(
@@ -603,6 +803,6 @@ def build_sitemap(urls):
 if __name__ == "__main__":
     urls = [f"{SITE}/", build_services_hub()]
     urls += [build_service(s) for s in SERVICES]
-    urls += [build_work(), build_about()]
+    urls += [build_work(), build_about(), build_products(), build_contact(), build_terms(), build_refund(), build_privacy()]
     build_sitemap(urls)
     print("\n".join(urls))
