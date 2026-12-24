@@ -11,10 +11,10 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://tejoraai.thequickhire.in"
+SITE = "https://tejoraai.com"
 BRAND = "TejoraAI"
 LEGAL = "TEJORA AI TECHNOLOGIES"
-EMAIL = "skynext221@gmail.com"
+EMAIL = "support@tejoraai.com"
 WHATSAPP = "https://wa.me/918987767301?text=Hello%20TEJORA%20AI%20TECHNOLOGIES,%20I%20would%20like%20to%20discuss%20a%20project."
 LINKEDIN = "https://www.linkedin.com/company/skynext-ai/"
 TODAY = date.today().isoformat()

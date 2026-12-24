@@ -56,6 +56,6 @@
 
         document.querySelector("#contact-form-status").textContent =
             "Your email app should open with a prefilled draft. Review it and press Send.";
-        window.location.href = `mailto:skynext221@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:support@tejoraai.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
     }
