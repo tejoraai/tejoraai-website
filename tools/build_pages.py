@@ -17,7 +17,7 @@ SITE_NAME = "Tejora AI Technologies"  # name Google shows above results
 LEGAL = "TEJORA AI TECHNOLOGIES"
 EMAIL = "support@tejoraai.com"
 WHATSAPP = "https://wa.me/918987767301?text=Hello%20TEJORA%20AI%20TECHNOLOGIES,%20I%20would%20like%20to%20discuss%20a%20project."
-LINKEDIN = "https://www.linkedin.com/company/skynext-ai/"
+LINKEDIN = "https://www.linkedin.com/company/tejora-ai/"
 TODAY = date.today().isoformat()
 ORG_ID = f"{SITE}/#organization"
 
