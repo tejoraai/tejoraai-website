@@ -303,3 +303,33 @@ a.info-card .more { margin-top: auto; padding-top: 10px; font-size: 12px; color:
 .plain-list { margin: 0 0 8px; padding-left: 20px; max-width: 760px; }
 .plain-list li { color: #c3c8c0; font-size: 15px; line-height: 1.75; margin-bottom: 6px; }
 .company-details a { color: inherit; }
+/* ---------- Products: KhataKaro spotlight ---------- */
+.inline-link { color: var(--lime); border-bottom: 1px solid rgba(50,231,255,.4); }
+.inline-link:hover { border-bottom-color: var(--lime); }
+.spotlight { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 64px); align-items: start; margin-top: 24px; }
+.spotlight h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -1.5px; font-weight: 600; margin: 18px 0 14px; }
+.spotlight h2 span { color: var(--lime); }
+.spotlight-copy > p { color: #c3c8c0; font-size: 15px; line-height: 1.7; margin: 0 0 16px; max-width: 520px; }
+.spotlight-copy .spotlight-hi { color: var(--paper); font-size: 19px; font-weight: 500; }
+.spotlight-copy .spotlight-meta { font: 11px/1.7 var(--font-mono); color: #9aa39a; }
+.spotlight-copy .page-actions { margin: 6px 0 20px; }
+.spotlight-badge { display: inline-block; padding: 7px 11px; background: rgba(50,231,255,.12); border: 1px solid rgba(50,231,255,.45); color: var(--lime); font: 11px var(--font-mono); }
+.feature-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.feature-grid li { border: 1px solid var(--line); margin: 0 -1px -1px 0; padding: 18px 18px 19px; }
+.feature-grid h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+.feature-grid p { margin: 0; color: #a9b0a7; font-size: 13px; line-height: 1.6; }
+.home-spotlight { margin: 0 0 39px; padding: 28px; border: 1px solid rgba(50,231,255,.35); background: linear-gradient(135deg, rgba(50,231,255,.07), transparent 55%); }
+.home-spotlight .spotlight { margin-top: 0; }
+.product-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.product-list a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.product-list a span { color: #9aa39a; font: 10px var(--font-mono); align-self: center; }
+.product-list a:hover { color: var(--lime); }
+@media (max-width: 900px) {
+  .spotlight { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .main-nav { background: var(--ink-soft); }
+  .feature-grid { grid-template-columns: 1fr; }
+  .home-spotlight { padding: 18px; }
+}
+.products .home-spotlight h2 { font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -1px; line-height: 1.08; font-weight: 600; margin: 16px 0 12px; }

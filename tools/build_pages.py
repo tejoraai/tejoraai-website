@@ -18,6 +18,7 @@ LEGAL = "TEJORA AI TECHNOLOGIES"
 EMAIL = "support@tejoraai.com"
 WHATSAPP = "https://wa.me/918987767301?text=Hello%20TEJORA%20AI%20TECHNOLOGIES,%20I%20would%20like%20to%20discuss%20a%20project."
 LINKEDIN = "https://www.linkedin.com/company/tejora-ai/"
+KHATAKARO = "https://www.khatakaro.com"
 TODAY = date.today().isoformat()
 ORG_ID = f"{SITE}/#organization"
 
@@ -78,7 +79,7 @@ SERVICES = [
             "Ongoing updates and maintenance",
         ],
         "stack": ["React", "TypeScript", "Capacitor", "Android", "PWA", "Firebase", "Python", "FastAPI", "Cashfree"],
-        "proof": ["just1shop", "khatamind"],
+        "proof": ["just1shop", "khatakaro"],
         "faqs": [
             ("Do you build Android or iOS apps?", "We focus on Android and the web, which covers most users in India. Because we build with cross-platform tools, an iOS version can be added from the same codebase when you need it."),
             ("Can my app accept online payments?", "Yes. We integrate payment gateways for UPI, cards and net banking, including order and refund flows."),
@@ -97,7 +98,7 @@ SERVICES = [
         "service_type": "Artificial intelligence development",
         "intro": [
             "Useful AI starts with a specific job, not a chatbot for its own sake. We find the repetitive, high-volume task in your business, such as reading bills, screening resumes or answering the same questions, and build an AI system that handles it reliably, with people kept in control.",
-            "Our own products use AI in production: QuickHire AI scores and shortlists candidates, and KhataKaro reads bills from photos so shop owners do not type entries by hand.",
+            "Our own products use AI in production: QuickHire AI scores and shortlists candidates, and KhataKaro reads handwritten slips and bills from photos, and takes voice entries, so shop owners do not type every entry by hand.",
         ],
         "includes": [
             "AI agents that plan and complete multi-step tasks",
@@ -110,7 +111,7 @@ SERVICES = [
             "Integration with your CRM, sheets, email and databases",
         ],
         "stack": ["Python", "FastAPI", "Google Gemini", "OpenAI", "LLM APIs", "AI vision", "Telegram Bot API", "n8n", "Google Cloud Run"],
-        "proof": ["quickhire", "khatamind"],
+        "proof": ["quickhire", "khatakaro"],
         "faqs": [
             ("What kind of AI can you build for my business?", "Anything where a well-defined task repeats often: reading and extracting data from documents, screening or ranking applications, answering customer questions, drafting replies, and agents that move information between your tools."),
             ("Which AI models do you use?", "We choose the model per task based on quality, speed and cost, and use providers such as Google Gemini and OpenAI through their APIs. Your product is not locked to one provider."),
@@ -142,7 +143,7 @@ SERVICES = [
             "Monitoring, logs and error alerts",
         ],
         "stack": ["n8n", "Python", "Railway", "Google Cloud", "Google Sheets", "Gmail", "Telegram Bot API", "Webhooks", "REST APIs"],
-        "proof": ["automation", "khatamind"],
+        "proof": ["automation", "khatakaro"],
         "faqs": [
             ("What is n8n?", "n8n is a workflow automation platform that connects apps and services through visual workflows. It can be self-hosted, which keeps running costs low and your data under your control."),
             ("Which tasks can be automated?", "Any repeatable task with clear rules: moving data between apps, sending notifications, creating reports, following up on leads, and processing orders or forms."),
@@ -174,7 +175,7 @@ SERVICES = [
             "MVP development, then iteration after launch",
         ],
         "stack": ["React", "Next.js", "TypeScript", "Python", "FastAPI", "Django", "Firebase", "Google Cloud Run", "Vercel", "GitHub Actions"],
-        "proof": ["quickhire", "khatamind", "just1shop"],
+        "proof": ["quickhire", "khatakaro", "just1shop"],
         "faqs": [
             ("What is an MVP and do I need one?", "An MVP (minimum viable product) is the smallest version of your product that real users can use. Starting with one lets you launch sooner, learn from users and spend on the features that matter."),
             ("Can you build a SaaS with subscriptions and payments?", "Yes. We build plans, subscriptions, payment gateway integration and billing flows, the same way we run billing in our own products."),
@@ -205,13 +206,13 @@ CASES = {
         "built": "A SaaS platform that scores resumes against a job from 0 to 100, exports shortlists to Excel and offers AI and X-Ray candidate search, with pay-per-use and subscription plans and regional pricing.",
         "stack": "React, Vite with server-side pre-rendering for SEO, Python API, LLM-based screening, Cashfree payments, Vercel and Render hosting",
     },
-    "khatamind": {
+    "khatakaro": {
         "name": "KhataKaro",
-        "meta": "AI BOOKKEEPING · KIRANA SHOPS",
-        "url": "https://www.khatakaro.com",
-        "summary": "A zero-entry digital khata (ledger), GST billing and stock app for small shops, usable on phone, computer or Telegram.",
-        "challenge": "Small shop owners keep credit (udhaar), sales and stock in paper books, and typing every entry into an app takes too long.",
-        "built": "A bookkeeping app with digital udhaar khata, GST billing and stock tracking, AI reading of bills from photos, Google and phone OTP login, a Telegram bot, and an Android app, with a Hindi and Hinglish interface.",
+        "meta": "DIGITAL KHATA & GST BILLING · OUR PRODUCT",
+        "url": KHATAKARO,
+        "summary": "A digital khata (udhaar ledger), GST billing and stock app for Indian shops, on Android, iPhone and computer through the web, in Hindi, Hinglish and English.",
+        "challenge": "Kirana, medical, kapda, hardware and wholesale shop owners keep udhaar, sales and stock in paper diaries, chase payments by hand, and find most billing software too complex or too slow to use at the counter.",
+        "built": "One app for the whole shop: udhaar khata with WhatsApp reminders carrying a UPI link, kaccha and GST bills printed on thermal or A4 printers or shared as PDF, stock with low-stock and expiry alerts, barcode scanning, a UPI QR on every bill, daily profit reports with Excel export, staff attendance and salary, offline mode with sync, PIN app lock and an audit trail, plus voice entry, AI reading of handwritten slips and a Telegram bot. It starts with one month free and no card.",
         "stack": "Next.js, TypeScript, Python backend on Google Cloud Run, Google Gemini for AI bill reading, Firebase Hosting, Telegram Bot API, Android (TWA)",
     },
     "automation": {
@@ -393,6 +394,7 @@ def footer():
           <a href="/work/">Work</a>
           <a href="/about/">About</a>
           <a href="/products/">Products &amp; pricing</a>
+          <a href="{KHATAKARO}" target="_blank" rel="noopener">KhataKaro</a>
           <a href="/contact/">Contact</a>
           <a href="/terms/">Terms</a>
           <a href="/refund-policy/">Refunds &amp; cancellations</a>
@@ -606,7 +608,7 @@ def build_work():
         </section>
 {cta('Want something like this for your business?')}"""
     return page("work/", "Our Work: Case Studies in Apps, AI & SaaS | Tejora AI Technologies",
-                "Case studies from TejoraAI: Just1Shop quick commerce, QuickHire AI recruitment, KhataKaro AI bookkeeping and n8n workflow automation.",
+                "Case studies from TejoraAI: Just1Shop quick commerce, QuickHire AI recruitment, KhataKaro khata and GST billing and n8n workflow automation.",
                 body, [("Home", ""), ("Work", "work/")])
 
 
@@ -617,7 +619,7 @@ def build_about():
           <div class="section-wrap prose">
             {kicker('01', 'WHO WE ARE')}
             <h2>We build software we would use ourselves</h2>
-            <p>TejoraAI runs its own products in production: Just1Shop for quick-commerce grocery delivery, QuickHire AI for recruitment and KhataKaro for small-shop bookkeeping. Building and operating them teaches us what clients need after launch: payments that work, pages that load fast on mobile, and systems that are easy to change.</p>
+            <p>TejoraAI runs its own products in production: Just1Shop for quick-commerce grocery delivery, QuickHire AI for recruitment and KhataKaro, our digital khata and GST billing app for shops. Building and operating them teaches us what clients need after launch: payments that work, pages that load fast on mobile, and systems that are easy to change.</p>
             <p>We bring the same approach to client projects. One focused team handles design, development, AI, hosting and launch, so you always know who is responsible.</p>
             <h3>What we believe</h3>
             <ul class="check-list">
@@ -708,6 +710,71 @@ def company_block():
             f"Phone: <a href=\"{PHONE_HREF}\">{PHONE}</a></p>")
 
 
+KHATAKARO_FEATURES = [
+    ("Udhaar khata", "Every customer's balance and history, one tap away."),
+    ("GST & kaccha bills", "Print on thermal or A4 printers, or share as PDF."),
+    ("WhatsApp reminders", "Payment reminders with a UPI link, so dues come back."),
+    ("Stock & alerts", "Stock updates on every bill, with low-stock and expiry alerts."),
+    ("Daily profit", "Sales, expenses and reports, with Excel export."),
+    ("Barcode scan", "Scan with the phone camera straight into the bill."),
+    ("UPI QR on every bill", "Customers pay with GPay, PhonePe or Paytm."),
+    ("Staff & salary", "Attendance and salary worked out for you."),
+    ("Works offline", "Keep billing without internet; it syncs when back online."),
+    ("App lock & audit trail", "PIN lock and a record of every entry."),
+]
+KHATAKARO_SOCIAL = [
+    ("YouTube", "https://www.youtube.com/@khatakaroapp"),
+    ("Instagram", "https://www.instagram.com/khatakaroai/"),
+    ("Telegram bot", "https://t.me/KhataKaroBot"),
+]
+
+
+def khatakaro_app_schema():
+    return {
+        "@type": "SoftwareApplication",
+        "@id": f"{KHATAKARO}/#app",
+        "name": "KhataKaro",
+        "alternateName": ["Khata Karo", "KhataKaro khata app"],
+        "url": KHATAKARO,
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Android, Web",
+        "inLanguage": ["hi", "en-IN"],
+        "description": "Digital khata (udhaar ledger), GST billing, stock and UPI payment app for Indian shops.",
+        "creator": {"@id": ORG_ID},
+        "publisher": {"@id": ORG_ID},
+        "sameAs": [u for _, u in KHATAKARO_SOCIAL],
+    }
+
+
+def khatakaro_spotlight():
+    features = "\n".join(
+        f'              <li><h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for t, d in KHATAKARO_FEATURES)
+    social = " · ".join(
+        f'<a class="inline-link" href="{u}" target="_blank" rel="noopener">{esc(n)}</a>' for n, u in KHATAKARO_SOCIAL)
+    return f"""        <section class="page-section" id="khatakaro-features">
+          <div class="section-wrap">
+            {kicker('01', 'FLAGSHIP PRODUCT')}
+            <div class="spotlight">
+              <div class="spotlight-copy">
+                <span class="spotlight-badge">1 month free · No card · No setup</span>
+                <h2>KhataKaro: <span>the whole shop's accounts, on your phone.</span></h2>
+                <p lang="hi" class="spotlight-hi">दुकान का पूरा हिसाब, अब आपके फ़ोन में।</p>
+                <p>KhataKaro replaces the udhaar diary with one simple app for khata, GST billing, stock and payments. It works on Android, iPhone and computer through the web, in Hindi, Hinglish and English.</p>
+                <p class="spotlight-meta">For kirana, medical, kapda, hardware and wholesale shops</p>
+                <div class="page-actions">
+                  <a class="button button-lime" href="{KHATAKARO}" target="_blank" rel="noopener">Try KhataKaro free <span aria-hidden="true">↗</span></a>
+                  <a class="button button-ghost" href="#khatakaro">See KhataKaro prices <span aria-hidden="true">↓</span></a>
+                </div>
+                <p class="spotlight-meta">Follow KhataKaro: {social}</p>
+              </div>
+              <ul class="feature-grid">
+{features}
+              </ul>
+            </div>
+          </div>
+        </section>"""
+
+
 def build_products():
     cards = []
     for i, p in enumerate(PRODUCTS):
@@ -738,15 +805,16 @@ def build_products():
     body = f"""{hero_end('Products and pricing: <span>clear prices in Indian rupees.</span>',
                   f'{LEGAL} builds and runs its own software products. All prices are in INR and paid online in advance. Custom projects are priced by a written quote before any work starts.',
                   ('Contact us', '/contact/'))}
+{khatakaro_spotlight()}
         <section class="page-section">
           <div class="section-wrap">
-            {kicker('01', 'OUR PRODUCTS')}
+            {kicker('02', 'PLANS AND PRICES')}
 {chr(10).join(cards)}
           </div>
         </section>
         <section class="page-section">
           <div class="section-wrap prose">
-            {kicker('02', 'CUSTOM SERVICES')}
+            {kicker('03', 'CUSTOM SERVICES')}
             <h2>Custom software for your business</h2>
             <p>We also build websites, mobile apps, AI features, automations and SaaS products for clients. Every project gets a written quote in INR with the scope, timeline and payment schedule, and work starts only after you accept it.</p>
             <ul class="check-list">
@@ -764,7 +832,7 @@ def build_products():
                "itemListElement": offers}
     return page("products/", "Products & Pricing in INR | KhataKaro, QuickHire AI | Tejora AI Technologies",
                 "Products and prices from TEJORA AI TECHNOLOGIES: KhataKaro khata and billing app from ₹99, QuickHire AI resume screening from ₹49. Prices in INR.",
-                body, [("Home", ""), ("Products", "products/")], [catalog])
+                body, [("Home", ""), ("Products", "products/")], [catalog, khatakaro_app_schema()])
 
 
 def build_contact():
