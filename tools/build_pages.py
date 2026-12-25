@@ -249,7 +249,7 @@ def organization():
         "legalName": LEGAL,
         "alternateName": [SITE_NAME, BRAND, "Tejora AI"],
         "url": f"{SITE}/",
-        "logo": f"{SITE}/favicon.png",
+        "logo": f"{SITE}/assets/brand/tejora-logo-512.png",
         "image": f"{SITE}/og-image.png",
         "email": EMAIL,
         "telephone": PHONE,
@@ -306,6 +306,7 @@ def page(path, title, description, body, crumbs, extra_schema=()):
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#061326" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>{esc(title)}</title>
@@ -364,7 +365,7 @@ def page(path, title, description, body, crumbs, extra_schema=()):
 def header():
     return f"""      <header class="site-header">
         <a class="wordmark" href="/" aria-label="{LEGAL} home">
-          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img class="brand-emblem" src="/assets/brand/tejora-emblem-simple.svg" alt="" width="44" height="44" />
           <span class="wordmark-copy"><span>TEJORA<span class="wordmark-ai"> AI TECHNOLOGIES</span></span><small>PIONEERING GENERAL, GENERATIVE &amp; AGENTIC INTELLIGENCE</small></span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
@@ -385,7 +386,7 @@ def footer():
     service_links = "\n".join(f'        <a href="/services/{s["slug"]}/">{esc(s["nav"])}</a>' for s in SERVICES)
     return f"""      <footer class="site-footer section-wrap">
         <a class="wordmark footer-wordmark" href="/">
-          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img class="brand-emblem brand-emblem-sm" src="/assets/brand/tejora-emblem-simple.svg" alt="" width="34" height="34" />
           <span>TEJORA<span class="wordmark-ai"> AI TECHNOLOGIES</span></span>
         </a>
         <span class="footer-tagline">Intelligence, in motion.</span>

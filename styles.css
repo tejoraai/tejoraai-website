@@ -333,3 +333,12 @@ a.info-card .more { margin-top: auto; padding-top: 10px; font-size: 12px; color:
   .home-spotlight { padding: 18px; }
 }
 .products .home-spotlight h2 { font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -1px; line-height: 1.08; font-weight: 600; margin: 16px 0 12px; }
+
+/* ---------- Brand emblem (Tejora Core) ---------- */
+.brand-emblem { display: block; width: 44px; height: 44px; flex: none; filter: drop-shadow(0 0 10px rgba(50, 231, 255, .18)); }
+.brand-emblem-sm { width: 34px; height: 34px; }
+.wordmark { gap: 12px; }
+@media (max-width: 650px) {
+  .brand-emblem { width: 36px; height: 36px; }
+  .brand-emblem-sm { width: 30px; height: 30px; }
+}
