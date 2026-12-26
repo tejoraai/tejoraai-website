@@ -250,7 +250,7 @@ def organization():
         "alternateName": [SITE_NAME, BRAND, "Tejora AI"],
         "url": f"{SITE}/",
         "logo": f"{SITE}/assets/brand/tejora-logo-512.png",
-        "image": f"{SITE}/og-image.png",
+        "image": f"{SITE}/og-image.jpg",
         "email": EMAIL,
         "telephone": PHONE,
         "identifier": {"@type": "PropertyValue", "propertyID": "Udyam Registration Number", "value": UDYAM},
@@ -318,14 +318,14 @@ def page(path, title, description, body, crumbs, extra_schema=()):
     <meta property="og:title" content="{esc(title)}" />
     <meta property="og:description" content="{esc(description)}" />
     <meta property="og:url" content="{url}" />
-    <meta property="og:image" content="{SITE}/og-image.png" />
+    <meta property="og:image" content="{SITE}/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{esc(title)}" />
     <meta name="twitter:description" content="{esc(description)}" />
-    <meta name="twitter:image" content="{SITE}/og-image.png" />
+    <meta name="twitter:image" content="{SITE}/og-image.jpg" />
     <script type="application/ld+json">
 {json.dumps(schema, indent=2, ensure_ascii=False)}
     </script>
